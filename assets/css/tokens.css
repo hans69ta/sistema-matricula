@@ -1,0 +1,48 @@
+/* =====================================================================
+   tokens.css · Base común: fuentes locales, colores, reinicio y tipografía
+   Se carga primero en TODAS las pantallas (login, sistema, portal, verificación).
+   ===================================================================== */
+
+/* Fuentes alojadas en el propio proyecto (funcionan sin internet) */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/instrument-serif-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/instrument-serif-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2')}
+
+:root{
+  /* superficies */
+  --paper:#f6f2e9; --paper-2:#eee8da; --card:#fffdf8; --white:#fff;
+  /* tinta */
+  --ink:#15191f; --ink-2:#39414c; --mut:#6b727d;
+  /* líneas */
+  --line:#e0d9c9; --line-2:#cdc4af;
+  /* marca */
+  --teal:#0f5c52; --teal-2:#0a463e; --teal-soft:#dcebe6;
+  --gold:#f0b429; --gold-soft:#fbefc9; --coral:#e2603f; --coral-soft:#fbe4dc;
+  /* estados */
+  --ok:#1f7a4d; --ok-soft:#dff1e6; --warn:#955608; --warn-soft:#fbecc8;
+  --err:#b3261e; --err-soft:#fbe3e0; --info:#1f5f8b; --info-soft:#dcebf5;
+  /* tipografía */
+  --f-display:'Instrument Serif','Iowan Old Style',Georgia,serif;
+  --f-body:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --r:10px;
+  /* alias que usan algunas vistas antiguas */
+  --navy:var(--ink); --accent:var(--teal); --bg:var(--paper); --txt:var(--ink);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--gold);color:var(--ink)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* Íconos SVG (ver config/iconos.php) */
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex-shrink:0}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
